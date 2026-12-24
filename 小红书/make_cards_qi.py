@@ -21,7 +21,7 @@ from doodlefig import (canvas, close_canvas, text, line, box,  # noqa: E402
                        scribble, tw, render_doodle)
 
 ROOT = '/Users/chenfeng/Desktop/AI公众号/项目/ChatGPT两种写法对照'
-OUT = os.path.join(ROOT, '小红书', '贴图')
+OUT = '/Users/chenfeng/Desktop/AI公众号/稿件/贴图/中文编程/贴图'
 
 C_MAIN = "#141414"
 C_ORANGE = "#E8892B"

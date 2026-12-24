@@ -22,3 +22,9 @@ qi_packages/
 # Python
 __pycache__/
 *.pyc
+
+# 图片不上仓库（贴图和截图素材只留本地）
+# 2026-12-24 用户要求：GitHub 上不留图
+*.png
+*.jpg
+*.jpeg
