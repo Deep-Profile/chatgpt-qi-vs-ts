@@ -139,14 +139,14 @@ def finish(w, parts, y_end, min_h=None):
 
 # ------------------------------------------------------------------ 六张卡
 def card_01():
-    """封面。只有标题，放在 33% 到 41% 高度，躲开平台裁切。"""
+    """封面。只有标题，字放大一倍，整体下移填满画面。"""
     parts = []
-    parts.append(text(MARGIN, 400, "我两天花了", 56))
-    parts.append(text(MARGIN, 496, "7170 万 Token", 62, C_ORANGE))
-    parts.append(scribble(MARGIN, 516, tw("7170 万 Token", 62), 2, C_RED, 2.6))
-    parts.append(text(MARGIN, 592, "全中文写了个", 56))
-    parts.append(text(MARGIN, 672, "ChatGPT", 62))
-    return finish(W, parts, 730, min_h=1200)
+    parts.append(text(MARGIN, 420, "我两天花了", 112))
+    parts.append(text(MARGIN, 576, "7170 万 Token", 124, C_ORANGE))
+    parts.append(scribble(MARGIN, 604, tw("7170 万 Token", 124), 3, C_RED, 4.0))
+    parts.append(text(MARGIN, 736, "全中文写了个", 112))
+    parts.append(text(MARGIN, 892, "ChatGPT", 124))
+    return finish(W, parts, 970, min_h=1200)
 
 
 def card_02():
