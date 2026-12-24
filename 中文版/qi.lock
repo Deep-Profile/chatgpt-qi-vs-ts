@@ -1,0 +1,42 @@
+"格式版本" = 1
+
+["根包"]
+"名称" = "中文版聊天"
+"版本" = "0.1.0"
+"来源" = "workspace"
+"路径" = "/Users/chenfeng/Desktop/AI公众号/项目/ChatGPT两种写法对照/中文版"
+
+[["包"]]
+"名称" = "Web"
+"版本" = "0.2.0"
+"来源" = "https://pkg.qilang.org"
+"路径" = "/Users/chenfeng/Desktop/AI公众号/项目/ChatGPT两种写法对照/中文版/qi_packages/Web"
+sha256 = "41e59e9cb357fba3b32fd7c63fee8439e7290c004a95787d1bbab7ea8e19dd70"
+
+[["包"]]
+"名称" = "Harness"
+"版本" = "0.6.0"
+"来源" = "https://pkg.qilang.org"
+"路径" = "/Users/chenfeng/Desktop/AI公众号/项目/ChatGPT两种写法对照/中文版/qi_packages/Harness"
+sha256 = "53f530153ff33294283df4873e218863e194c8f3075b233fa290456d1b98e11d"
+
+[["包"]]
+"名称" = "Web"
+"版本" = "0.2.0"
+"来源" = "https://pkg.qilang.org"
+"路径" = "/Users/chenfeng/Desktop/AI公众号/项目/ChatGPT两种写法对照/中文版/qi_packages/Harness/qi_packages/Web"
+sha256 = "41e59e9cb357fba3b32fd7c63fee8439e7290c004a95787d1bbab7ea8e19dd70"
+
+[["包"]]
+"名称" = "Graph"
+"版本" = "0.2.1"
+"来源" = "https://pkg.qilang.org"
+"路径" = "/Users/chenfeng/Desktop/AI公众号/项目/ChatGPT两种写法对照/中文版/qi_packages/Harness/qi_packages/Graph"
+sha256 = "1e2f401c076b8fea71a4a1ef68fc766b3fcc5f1f71adf87d61c86a670dd535a6"
+
+[["包"]]
+"名称" = "KV"
+"版本" = "0.1.1"
+"来源" = "https://pkg.qilang.org"
+"路径" = "/Users/chenfeng/Desktop/AI公众号/项目/ChatGPT两种写法对照/中文版/qi_packages/Harness/qi_packages/Graph/qi_packages/KV"
+sha256 = "fdf6b933638380491c939f787f8930cf3ec3af7b987b1fab010b6e9219c5bcdb"

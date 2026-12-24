@@ -1,0 +1,799 @@
+:root {
+  --bg: #ffffff;
+  --bg-sidebar: #f9f9f9;
+  --bg-composer: #ffffff;
+  --bg-hover: #ececec;
+  --bg-user-bubble: #f4f4f4;
+  --bg-code: #f6f8fa;
+  --bg-code-head: #eceff2;
+  --text: #0d0d0d;
+  --text-muted: #8f8f8f;
+  --text-secondary: #5d5d5d;
+  --border: #e5e5e5;
+  --border-strong: #d9d9d9;
+  --accent: #0d0d0d;
+  --accent-text: #ffffff;
+  --danger: #d93025;
+  --warn-bg: #fff8e1;
+  --warn-border: #ffe082;
+  --radius-lg: 18px;
+  --sidebar-w: 260px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #212121;
+    --bg-sidebar: #171717;
+    --bg-composer: #2f2f2f;
+    --bg-hover: #2f2f2f;
+    --bg-user-bubble: #303030;
+    --bg-code: #0d1117;
+    --bg-code-head: #161b22;
+    --text: #ececec;
+    --text-muted: #8e8e8e;
+    --text-secondary: #b4b4b4;
+    --border: #3a3a3a;
+    --border-strong: #4a4a4a;
+    --accent: #ffffff;
+    --accent-text: #0d0d0d;
+    --danger: #f87171;
+    --warn-bg: #2a2416;
+    --warn-border: #5c4d1f;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #212121;
+  --bg-sidebar: #171717;
+  --bg-composer: #2f2f2f;
+  --bg-hover: #2f2f2f;
+  --bg-user-bubble: #303030;
+  --bg-code: #0d1117;
+  --bg-code-head: #161b22;
+  --text: #ececec;
+  --text-muted: #8e8e8e;
+  --text-secondary: #b4b4b4;
+  --border: #3a3a3a;
+  --border-strong: #4a4a4a;
+  --accent: #ffffff;
+  --accent-text: #0d0d0d;
+  --danger: #f87171;
+  --warn-bg: #2a2416;
+  --warn-border: #5c4d1f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ============ 布局 ============ */
+.应用 {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ============ 侧栏 ============ */
+.侧栏 {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  transition: margin-left 0.22s ease, opacity 0.22s ease;
+}
+
+.侧栏.收起 {
+  margin-left: calc(-1 * var(--sidebar-w));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.侧栏头 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.新建钮 {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.新建钮:hover {
+  background: var(--bg-hover);
+}
+
+.图标钮 {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  transition: background 0.15s;
+}
+
+.图标钮:hover {
+  background: var(--bg-hover);
+}
+
+.会话列表 {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 8px 12px;
+}
+
+.分组标签 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 12px 8px 6px;
+  letter-spacing: 0.04em;
+}
+
+.会话项 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.12s;
+  position: relative;
+}
+
+.会话项:hover {
+  background: var(--bg-hover);
+}
+
+.会话项.选中 {
+  background: var(--bg-hover);
+  font-weight: 500;
+}
+
+.会话名 {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.会话操作 {
+  display: none;
+  gap: 2px;
+}
+
+.会话项:hover .会话操作,
+.会话项.选中 .会话操作 {
+  display: flex;
+}
+
+.会话操作 button {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: var(--text-muted);
+}
+
+.会话操作 button:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.侧栏脚 {
+  border-top: 1px solid var(--border);
+  padding: 10px;
+}
+
+.模式徽 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-hover);
+}
+
+.模式点 {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  flex: 0 0 auto;
+}
+
+.模式点.离线 {
+  background: #f59e0b;
+}
+
+/* ============ 主区 ============ */
+.主区 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+
+.顶栏 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid transparent;
+  min-height: 52px;
+}
+
+.顶栏.滚动 {
+  border-bottom-color: var(--border);
+}
+
+.模型选 {
+  appearance: none;
+  padding: 6px 26px 6px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%238f8f8f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+.模型选:hover {
+  background-color: var(--bg-hover);
+}
+
+.顶栏空 {
+  flex: 1;
+}
+
+/* ============ 消息区 ============ */
+.滚动区 {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.消息流 {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+}
+
+/* 空会话欢迎 */
+.欢迎 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 58vh;
+  text-align: center;
+  gap: 8px;
+  padding: 20px;
+}
+
+.欢迎 h1 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.欢迎 p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.建议组 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 26px;
+  width: 100%;
+  max-width: 620px;
+}
+
+.建议 {
+  text-align: left;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  transition: background 0.15s, border-color 0.15s;
+  line-height: 1.5;
+}
+
+.建议:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.建议 strong {
+  display: block;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* 消息 */
+.消息 {
+  margin-bottom: 26px;
+  position: relative;
+}
+
+.用户 {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.用户 .气泡 {
+  max-width: 80%;
+  background: var(--bg-user-bubble);
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.AI {
+  display: flex;
+  gap: 12px;
+}
+
+.头像 {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.AI .正文 {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.AI .正文 > *:first-child {
+  margin-top: 0;
+}
+
+/* 打字光标 */
+.光标 {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  background: var(--text);
+  vertical-align: -2px;
+  margin-left: 2px;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* 三点跳动 */
+.思考 {
+  display: flex;
+  gap: 5px;
+  padding: 6px 0;
+}
+
+.思考 span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: bounce 1.3s infinite ease-in-out;
+}
+
+.思考 span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.思考 span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* 消息悬停操作 */
+.消息工具 {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.消息:hover .消息工具,
+.消息工具:focus-within {
+  opacity: 1;
+}
+
+.消息工具 button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.消息工具 button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+/* Markdown 基础排版 */
+.正文 p {
+  margin: 0 0 14px;
+}
+.正文 p:last-child {
+  margin-bottom: 0;
+}
+
+.正文 h1,
+.正文 h2,
+.正文 h3 {
+  margin: 22px 0 10px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.正文 h1 {
+  font-size: 1.42em;
+}
+.正文 h2 {
+  font-size: 1.24em;
+}
+.正文 h3 {
+  font-size: 1.1em;
+}
+
+.正文 ul,
+.正文 ol {
+  margin: 0 0 14px;
+  padding-left: 24px;
+}
+
+.正文 li {
+  margin-bottom: 5px;
+}
+
+.正文 blockquote {
+  border-left: 3px solid var(--border-strong);
+  padding-left: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+}
+
+.正文 code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+  background: var(--bg-code);
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.正文 a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.正文 table {
+  border-collapse: collapse;
+  margin: 0 0 14px;
+  font-size: 0.92em;
+  display: block;
+  overflow-x: auto;
+}
+
+.正文 th,
+.正文 td {
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  text-align: left;
+}
+
+.正文 th {
+  background: var(--bg-code);
+  font-weight: 600;
+}
+
+.正文 hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+/* 代码块 */
+.代码块 {
+  margin: 0 0 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-code);
+}
+
+.代码头 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--bg-code-head);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.代码语言 {
+  font-family: var(--mono);
+}
+
+.代码复制 {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.代码复制:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.代码块 pre {
+  margin: 0;
+  padding: 13px 15px;
+  overflow-x: auto;
+}
+
+.代码块 pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ============ 输入区 ============ */
+.输入区 {
+  padding: 0 20px 14px;
+}
+
+.输入框 {
+  max-width: 768px;
+  margin: 0 auto;
+  background: var(--bg-composer);
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  padding: 9px 9px 9px 18px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  transition: border-color 0.15s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.输入框:focus-within {
+  border-color: var(--text-muted);
+}
+
+.输入框 textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 6px 0;
+  max-height: 200px;
+  min-height: 24px;
+}
+
+.输入框 textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.发送钮 {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-text);
+  flex: 0 0 auto;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.发送钮:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.发送钮:not(:disabled):hover {
+  transform: scale(1.05);
+}
+
+.停止钮 {
+  background: var(--text);
+}
+
+.停止钮 .方块 {
+  width: 10px;
+  height: 10px;
+  background: var(--bg);
+  border-radius: 2px;
+}
+
+.提示 {
+  max-width: 768px;
+  margin: 7px auto 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ============ 错误条 ============ */
+.警告 {
+  max-width: 768px;
+  margin: 0 auto 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-bg);
+  font-size: 13.5px;
+}
+
+.警告.错误 {
+  border-color: var(--danger);
+}
+
+.警告 strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ============ 移动端 ============ */
+.遮罩 {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .侧栏 {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    margin-left: 0;
+    transform: translateX(-100%);
+    transition: transform 0.24s ease;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.18);
+  }
+
+  .侧栏.移动展开 {
+    transform: translateX(0);
+  }
+
+  .侧栏.收起 {
+    margin-left: 0;
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+
+  .遮罩 {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 39;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s;
+  }
+
+  .遮罩.显示 {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .消息流 {
+    padding: 12px 14px 24px;
+  }
+
+  .输入区 {
+    padding: 0 12px 10px;
+  }
+
+  .欢迎 h1 {
+    font-size: 23px;
+  }
+
+  .建议组 {
+    grid-template-columns: 1fr;
+  }
+
+  .用户 .气泡 {
+    max-width: 88%;
+  }
+}

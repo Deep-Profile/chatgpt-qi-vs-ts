@@ -1,0 +1,24 @@
+# 编译产物
+中文版/中文版聊天
+*.o
+*.a
+*.dylib
+
+# 依赖
+node_modules/
+qi_packages/
+英文版/node_modules/
+
+# 环境变量（含 API Key，绝不提交）
+.env
+.env.local
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Python
+__pycache__/
+*.pyc
