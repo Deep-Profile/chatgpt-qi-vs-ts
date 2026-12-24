@@ -22,6 +22,3 @@ qi_packages/
 # Python
 __pycache__/
 *.pyc
-
-# 小红书贴图不进仓库（只留本地，2026-12-24）
-小红书/
